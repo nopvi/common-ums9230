@@ -821,10 +821,10 @@ static int sgm41512_charger_set_fchg_current(struct sgm41512_charger_info *info,
 {
 	int ret, limit_cur, cur;
 
-	if (val == CM_FAST_CHARGE_ENABLE_CMD) {
+	if (val == CM_PPS_CHARGE_ENABLE_CMD) {
 		limit_cur = info->cur.fchg_limit;
 		cur = info->cur.fchg_cur;
-	} else if (val == CM_FAST_CHARGE_DISABLE_CMD) {
+	} else if (val == CM_PPS_CHARGE_DISABLE_CMD) {
 		limit_cur = info->cur.dcp_limit;
 		cur = info->cur.dcp_cur;
 	} else {
@@ -860,13 +860,13 @@ static int sgm41512_charger_set_status(struct sgm41512_charger_info *info,
 	int ret = 0;
 	u32 input_vol;
 
-	if (val == CM_FAST_CHARGE_ENABLE_CMD) {
+	if (val == CM_PPS_CHARGE_ENABLE_CMD) {
 		ret = sgm41512_charger_set_fchg_current(info, val);
 		if (ret) {
 			dev_err(info->dev, "failed to set 9V fast charge current\n");
 			return ret;
 		}
-	} else if (val == CM_FAST_CHARGE_DISABLE_CMD) {
+	} else if (val == CM_PPS_CHARGE_DISABLE_CMD) {
 		ret = sgm41512_charger_set_fchg_current(info, val);
 		if (ret) {
 			dev_err(info->dev, "failed to set 5V normal charge current\n");
