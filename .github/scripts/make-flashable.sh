@@ -6,7 +6,7 @@
 #                    file name, with '/' replaced by '-')
 #   [outdir]         kernel O= directory (default: out)
 #
-# Produces: MIKASA-Ums9230-S681LN-Kernel-<kernelrelease>-flashable.zip in the
+# Produces: COMMON-Ums9230-Kernel-<kernelrelease>-flashable.zip in the
 # current directory, containing only:
 #   Image            kernel image (AnyKernel replaces the one in boot.img)
 #   banner           ASCII art (anykernel3/banner.txt) + build info, shown
@@ -23,7 +23,7 @@ set -eu
 KVER_RAW="${1:?usage: make-flashable.sh <kernelrelease> [outdir]}"
 OUTDIR="${2:-out}"
 KVER_ZIP="$(printf '%s' "$KVER_RAW" | tr '/' '-')"
-ZIP_NAME="MIKASA-Ums9230-S681LN-Kernel-${KVER_ZIP}-flashable.zip"
+ZIP_NAME="COMMON-Ums9230-Kernel-${KVER_ZIP}-flashable.zip"
 STAGING="flashable-staging"
 
 IMAGE="$OUTDIR/arch/arm64/boot/Image"
@@ -44,7 +44,7 @@ cp "$IMAGE" "$STAGING/Image"
   cat anykernel3/banner.txt
   echo
   cat <<EOF
-MIKASA kernel $KVER_RAW (Itel S23+ / S681LN, UMS9230)
+Common kernel $KVER_RAW (Unisoc UMS9230, qogirl6)
 Flashes: boot (kernel Image) only - modules and dtbo are not touched.
 Back up your stock boot first. Recovery (TWRP) recommended.
 EOF
