@@ -234,6 +234,7 @@ static u32 sgm41511_charger_get_limit_current(struct sgm41511_charger_info *info
 static int sgm41511_charger_set_limit_current(struct sgm41511_charger_info *info, u32 cur, bool enable)
 {
 	u8 reg_val;
+	u32 limit_cur;
 	int ret = 0;
 
 	mutex_lock(&info->input_limit_cur_lock);
