@@ -40,32 +40,56 @@ void debug_bus_show(char *show);
 
 #define GNSS_DUMP_END_STRING "gnss_memdump_finish"
 #ifdef CONFIG_WCN_INTEG
+#ifndef GNSS_CP_START_ADDR
 #define GNSS_CP_START_ADDR	0x40A20000
+#endif
+#ifndef GNSS_FIRMWARE_MAX_SIZE
 #define GNSS_FIRMWARE_MAX_SIZE 0x58000
+#endif
 #endif
 
 #ifdef CONFIG_SC2355
+#ifndef GNSS_CP_START_ADDR
 #define GNSS_CP_START_ADDR	0x40A20000
+#endif
+#ifndef GNSS_FIRMWARE_MAX_SIZE
 #define GNSS_FIRMWARE_MAX_SIZE 0x58000
+#endif
 #endif
 
 #ifdef CONFIG_UMW2652
+#ifndef GNSS_CP_START_ADDR
 #define GNSS_CP_START_ADDR 0x40A50000
+#endif
+#ifndef GNSS_FIRMWARE_MAX_SIZE
 #define GNSS_FIRMWARE_MAX_SIZE 0x2B000
+#endif
+#ifndef GNSS_DUMP_PACKET_SIZE
 #define GNSS_DUMP_PACKET_SIZE    (32 * 1024)
+#endif
 #endif
 
 #ifdef CONFIG_UMW2653
+#ifndef GNSS_CP_START_ADDR
 #define GNSS_CP_START_ADDR	0x40A20000
+#endif
+#ifndef GNSS_FIRMWARE_MAX_SIZE
 #define GNSS_FIRMWARE_MAX_SIZE 0x58000
+#endif
 #endif
 
 /* Mutex macro */
 #if (!defined CONFIG_WCN_INTEG) && (!defined CONFIG_SC2355) && \
 	(!defined CONFIG_UMW2652) && (!defined CONFIG_UMW2653)
+#ifndef GNSS_DUMP_PACKET_SIZE
 #define GNSS_DUMP_PACKET_SIZE        0x8000
+#endif
+#ifndef GNSS_CP_START_ADDR
 #define GNSS_CP_START_ADDR      0x40A20000
+#endif
+#ifndef GNSS_FIRMWARE_MAX_SIZE
 #define GNSS_FIRMWARE_MAX_SIZE 0x58000
+#endif
 
 #endif
 
