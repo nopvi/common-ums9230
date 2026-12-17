@@ -42,7 +42,7 @@
 * Global variable or extern global variabls/functions
 *****************************************************************************/
 struct fts_test *fts_ftest;
-extern int touch_black_test;
+static int touch_black_test;
 struct test_funcs *test_func_list[] = {
     &test_func_ft8057,
 };
