@@ -53,7 +53,7 @@ struct sc27xx_fgu_data *gauge_data;
 #include <linux/iio/consumer.h>
 //extern void fg_int_event(struct mtk_battery *gm, enum gauge_event evt);
 extern struct iio_channel *iio_channel_get(struct device *dev,const char *channel_name);
-extern void oplus_gauge_init(struct oplus_gauge_chip *chip);
+extern void oplus_gauge_init(struct oplus_gauge_chip *chip) __attribute__((weak));
 extern int oplus_chg_get_voocphy_support(void);
 extern int oplus_force_get_subboard_temp(void);
 
@@ -620,7 +620,8 @@ int battery_init(struct platform_device *pdev)
 	}
 	if(is_fuelgauge_apply() == true) {
 		chip->gauge_ops = &oplus_battery_gauge;
-		oplus_gauge_init(chip);
+		if (oplus_gauge_init)
+			oplus_gauge_init(chip);
 		chip->gauge_ops->get_battery_authenticate();
 	}
 #endif
